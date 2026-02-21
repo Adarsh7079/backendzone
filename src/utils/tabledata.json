@@ -1,0 +1,92 @@
+{
+  "allDsa": {
+    "basics": [
+      {
+        "id": 1,
+        "title": "User Input / Output",
+        "status": true,
+        "difficulty": "Easy",
+        "videoUrl": "https://youtube.com/example1",
+        "articleUrl": "https://article.com/io"
+      },
+      {
+        "id": 2,
+        "title": "Data Types & Variables",
+        "status": true,
+        "difficulty": "Easy",
+        "videoUrl": "https://youtube.com/example2",
+        "articleUrl": "https://article.com/data-types"
+      },
+      {
+        "id": 3,
+        "title": "Time & Space Complexity",
+        "status": false,
+        "difficulty": "Medium",
+        "videoUrl": "https://youtube.com/complexity",
+        "articleUrl": "https://article.com/complexity"
+      }
+    ],
+    "arrays": [
+      {
+        "id": 4,
+        "title": "Reverse an Array",
+        "status": true,
+        "difficulty": "Easy",
+        "videoUrl": "https://youtube.com/array1",
+        "articleUrl": "https://article.com/reverse"
+      },
+      {
+        "id": 5,
+        "title": "Find Maximum Subarray (Kadane's)",
+        "status": false,
+        "difficulty": "Medium",
+        "videoUrl": "https://youtube.com/kadane",
+        "articleUrl": "https://article.com/kadane"
+      },
+      {
+        "id": 6,
+        "title": "Trapping Rain Water",
+        "status": false,
+        "difficulty": "Hard",
+        "videoUrl": "https://youtube.com/rainwater",
+        "articleUrl": "https://article.com/rainwater"
+      }
+    ],
+    "linkedList": [
+      {
+        "id": 7,
+        "title": "Reverse a Linked List",
+        "status": true,
+        "difficulty": "Easy",
+        "videoUrl": "https://youtube.com/ll-reverse",
+        "articleUrl": "https://article.com/ll-reverse"
+      },
+      {
+        "id": 8,
+        "title": "Detect Cycle in Linked List",
+        "status": false,
+        "difficulty": "Medium",
+        "videoUrl": "https://youtube.com/ll-cycle",
+        "articleUrl": "https://article.com/ll-cycle"
+      }
+    ],
+    "dynamicProgramming": [
+      {
+        "id": 9,
+        "title": "Climbing Stairs",
+        "status": false,
+        "difficulty": "Easy",
+        "videoUrl": "https://youtube.com/stairs",
+        "articleUrl": "https://article.com/stairs"
+      },
+      {
+        "id": 10,
+        "title": "Longest Common Subsequence",
+        "status": false,
+        "difficulty": "Medium",
+        "videoUrl": "https://youtube.com/lcs",
+        "articleUrl": "https://article.com/lcs"
+      }
+    ]
+  }
+}

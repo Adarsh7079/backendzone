@@ -1,0 +1,11 @@
+{
+    "allDsa":{
+        "arrays":[],
+        "linkedLists":[],
+        "stacksAndQueues":[],
+        "trees":[],
+        "graphs":[],
+        "sortingAndSearching":[],
+        "recursionAndBacktracking":[]   
+    }
+}
