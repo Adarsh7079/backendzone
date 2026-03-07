@@ -73,7 +73,7 @@ export const Navbar01 = React.forwardRef<HTMLElement, any>(
     }, [ref])
 
     return (
-      <header className={cn("sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur px-4 md:px-6", className)} ref={combinedRef} {...props}>
+      <header className={cn("sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur px-2 md:px-6", className)} ref={combinedRef} {...props}>
         <div className="container mx-auto flex h-16 max-w-screen-2xl items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             {isMobile && (
