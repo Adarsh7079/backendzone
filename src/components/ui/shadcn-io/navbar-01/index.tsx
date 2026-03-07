@@ -21,7 +21,7 @@ const Logo = () => (
   <img
     src="/Logo design for backendZone by Araag AI.png"
     alt="BackendZone Logo"
-    className="h-12 w-auto object-contain"
+    className="h-[200px] w-[300px]  object-contain"
   />
 )
 
