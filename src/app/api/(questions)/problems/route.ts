@@ -177,7 +177,7 @@ export async function POST(request: NextRequest) {
                 uploadedBy: userId  // ✅ FIXED - now defined!
             };
         }).filter((p): p is NonNullable<typeof p> => {
-            const isValid = p && p.problem && p.practiceUrl && p.difficulty && p.topic && !p.isPaid;
+            const isValid = Boolean(p && p.problem && p.practiceUrl && p.difficulty && p.topic && !p.isPaid);
             return isValid;
         });
 

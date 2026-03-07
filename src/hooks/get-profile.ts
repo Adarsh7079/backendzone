@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 
 export function useUserProfile() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   const fetchUser = async () => {

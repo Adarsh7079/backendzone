@@ -1,5 +1,6 @@
 "use client"
 
+import { Suspense } from "react"
 import LoginForm from "@/components/auth/login-form"
 import {
   Card,
@@ -9,10 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-
-
 const LoginPage = () => {
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md border border-border bg-card text-card-foreground shadow-lg">
@@ -26,7 +24,9 @@ const LoginPage = () => {
         </CardHeader>
 
         <CardContent>
-          <LoginForm />
+          <Suspense fallback={<div className="text-center py-8">Loading...</div>}>
+            <LoginForm />
+          </Suspense>
         </CardContent>
       </Card>
     </div>

@@ -1,0 +1,24 @@
+
+> araag@0.1.0 build
+> next build
+
+▲ Next.js 16.1.1 (Turbopack)
+- Environments: .env
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 13.2s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/(dashboard)/admin/(questions)/getall/page.tsx:9:44
+Type error: Cannot find name 'Problem'.
+
+[0m [90m  7 |[39m
+ [90m  8 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mProblemsPage[39m() {
+[31m[1m>[22m[39m[90m  9 |[39m   [36mconst[39m [problems[33m,[39m setProblems] [33m=[39m useState[33m<[39m[33mProblem[39m[][33m>[39m([])[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 10 |[39m   [36mconst[39m [category[33m,[39m setCategory] [33m=[39m useState([32m''[39m)[33m;[39m [90m// Default to empty string for "All"[39m
+ [90m 11 |[39m   [36mconst[39m [topic[33m,[39m setTopic] [33m=[39m useState([32m''[39m)[33m;[39m
+ [90m 12 |[39m   [36mconst[39m [loading[33m,[39m setLoading] [33m=[39m useState([36mfalse[39m)[33m;[39m[0m
+Next.js build worker exited with code: 1 and signal: null

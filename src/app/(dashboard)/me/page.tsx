@@ -181,7 +181,7 @@ const User = () => {
 
               {/* Scrollable Skills Area */}
               <div className="flex flex-wrap gap-2 overflow-y-auto max-h-[140px] hide-scrollbar py-1">
-                {SKILLS.map((skill, index) => (
+                {SKILLS.map((skill: any, index: number) => (
                   <div
                     key={index}
                     className="flex items-center gap-2 px-3 py-1.5 rounded-xl 
@@ -227,10 +227,9 @@ const User = () => {
                     </span>
                   </div>
                 </div>
-
                 {/* Profile Links */}
                 <div className="space-y-1">
-                  {CODING_PROFILES.map((profile, index) => (
+                  {CODING_PROFILES.map((profile: any, index: number) => (
                     <a
                       key={index}
                       href={profile.url}
@@ -277,7 +276,7 @@ const User = () => {
 
             {/* Internal Scrollable Area */}
             <div className="flex-1 overflow-y-auto hide-scrollbar space-y-2">
-              {PROJECTS.map((project, index) => (
+              {PROJECTS.map((project: any, index: number) => (
                 <div key={index} className="space-y-3">
                   {/* Project Header */}
                   <div className="flex items-center justify-between sticky top-0 bg-white dark:bg-zinc-950 pb-1 z-10">
@@ -298,7 +297,7 @@ const User = () => {
 
                   {/* Bullet List Description */}
                   <ul className="space-y-2 pb-4">
-                    {project.description.map((bullet, idx) => (
+                    {project.description.map((bullet: any, idx: number) => (
                       <li
                         key={idx}
                         className="flex gap-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed"

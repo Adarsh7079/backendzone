@@ -1,5 +1,6 @@
 "use client"
 
+import { Suspense } from "react"
 import { QuestionProgress } from "@/components/share/progressbar";
 import DSATopSummary from "@/components/share/DSATopSummary";
 import {
@@ -45,7 +46,7 @@ const normalizeTopicLabel = (topic?: string) => {
   return prettifyCategory(raw);
 };
 
-const AllDSA = () => {
+const AllDSAContent = () => {
   const {
     loading,
     error,
@@ -164,6 +165,14 @@ const AllDSA = () => {
         </Accordion>
       </Card>
     </div>
+  );
+};
+
+const AllDSA = () => {
+  return (
+    <Suspense fallback={<div className="p-10 text-center">Loading...</div>}>
+      <AllDSAContent />
+    </Suspense>
   );
 };
 

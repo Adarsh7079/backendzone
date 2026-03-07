@@ -104,21 +104,11 @@ const CodeEditor = () => {
 
   return (
     <div
-      className="
-        relative w-full h-full rounded-2xl
-        bg-white dark:bg-transparent
-        border border-slate-200 dark:border-slate-700/50
-        shadow-2xl overflow-hidden
-      "
+      className="relative w-full h-full rounded-2xl bg-white dark:bg-transparent border border-slate-200 dark:border-slate-700/50 shadow-2xl overflow-hidden"
     >
       {/* Header */}
       <div
-        className="
-          backdrop-blur-sm
-          bg-slate-100 dark:bg-transparent
-          border-b border-slate-200 dark:border-slate-700/50
-          px-4 py-3 flex items-center gap-2
-        "
+        className="backdrop-blur-sm bg-slate-100 dark:bg-transparent border-b border-slate-200 dark:border-slate-700/50 px-4 py-3 flex items-center gap-2"
       >
         <div className="flex gap-2">
           <div className="w-3 h-3 rounded-full bg-red-500" />

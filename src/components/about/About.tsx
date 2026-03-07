@@ -4,7 +4,7 @@ import { MorphyButton } from "@/components/ui/morphy-button";
 import Link from "next/link";
 import TargetedSprintsCard from "../TargetedSprintsCard";
 
-const About = () => {
+function About() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeCard, setActiveCard] = useState<number | null>(null);
 
@@ -19,8 +19,6 @@ const About = () => {
     { name: "Apple", logo: "A" },
     { name: "PayPal", logo: "P" },
   ];
-
-  const trustedBy = ["Gemini", "Apple", "Amazon"];
 
   return (
     <div className=" text-white overflow-hidden">
@@ -50,22 +48,18 @@ const About = () => {
                 Explore Roadmaps
               </MorphyButton>
             </Link>
-          </div>
-        </div>
-
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-20 max-w-6xl mx-auto">
           <div
-            className="relative group bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-blue-500/50 transition-all duration-500 overflow-hidden"
+            className="relative group bg-linear-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-green-500/50 transition-all duration-500 cursor-pointer overflow-hidden"
+            onMouseEnter={()=>setActiveCard(3)}
+            onMouseLeave={()=>setActiveCard(null)}
           >
             <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
             <div className="relative z-10">
               <div className="flex justify-between items-start mb-6">
-                <h3 className="text-xl font-bold uppercase tracking-wider">
+                <h3 className="text-xl font-bold uppercase tracking-tight">
                   Targeted Company Sprints
                 </h3>
-                <span className="text-xs text-gray-500">Top Interviewee</span>
               </div>
               <TargetedSprintsCard />
               <p className="text-sm text-gray-500 mt-6 text-center">
@@ -76,7 +70,7 @@ const About = () => {
 
           {/* card 2 */}
           <div
-            className="relative group bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-purple-500/50 transition-all duration-500 cursor-pointer overflow-hidden"
+            className="relative group bg-linear-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-purple-500/50 transition-all duration-500 cursor-pointer overflow-hidden"
             onMouseEnter={() => setActiveCard(2)}
             onMouseLeave={() => setActiveCard(null)}
           >
@@ -98,9 +92,9 @@ const About = () => {
                 <div className="relative w-32 h-full">
                   <div className="absolute left-0 top-0 bottom-0 w-px border-l border-dashed border-blue-800/50"></div>
                   <div className="absolute left-12 top-0 bottom-0 w-px border-l border-dashed border-blue-800/50"></div>
-                  <div className="absolute left-6 top-0 bottom-0 w-[2px] bg-blue-800/40">
-                    <div className={`absolute inset-0 w-full bg-gradient-to-b from-blue-600/50 via-blue-400 to-blue-600/50 transition-opacity duration-1000 ${activeCard === 2 ? 'opacity-100' : 'opacity-40'}`}></div>
-                    <div className="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-transparent via-blue-200 to-transparent animate-scan"></div>
+                  <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-blue-800/40">
+                    <div className={`absolute inset-0 w-full bg-linear-to-b from-blue-600/50 via-blue-400 to-blue-600/50 transition-opacity duration-1000 ${activeCard === 2 ? 'opacity-100' : 'opacity-40'}`}></div>
+                    <div className="absolute top-0 left-0 w-full h-20 bg-linear-to-b from-transparent via-blue-200 to-transparent animate-scan"></div>
                     <div className={`absolute inset-0 -left-4 -right-4 bg-blue-500/10 blur-xl transition-opacity duration-1000 ${activeCard === 2 ? 'opacity-100' : 'opacity-0'}`}></div>
                   </div>
                   {[
@@ -141,7 +135,7 @@ const About = () => {
           </div>
           {/* Card 3*/}
           <div
-            className="relative group bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-green-500/50 transition-all duration-500 cursor-pointer overflow-hidden"
+            className="relative group bg-linear-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-green-500/50 transition-all duration-500 cursor-pointer overflow-hidden"
             onMouseEnter={() => setActiveCard(3)}
             onMouseLeave={() => setActiveCard(null)}
           >
@@ -154,7 +148,7 @@ const About = () => {
                 <span className="text-xs text-gray-500">Just discord-oc</span>
               </div>
               <div className="text-center py-8">
-                <h2 className="text-6xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent mb-2">
+                <h2 className="text-6xl font-bold bg-linear-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent mb-2">
                   1.2M+
                 </h2>
                 <p className="text-lg font-semibold text-gray-300">
@@ -174,7 +168,7 @@ const About = () => {
 
           {/* Card 4*/}
           <div
-            className="relative group bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-cyan-500/50 transition-all duration-500 cursor-pointer overflow-hidden"
+            className="relative group bg-linear-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-8 hover:border-cyan-500/50 transition-all duration-500 cursor-pointer overflow-hidden"
             onMouseEnter={() => setActiveCard(4)}
             onMouseLeave={() => setActiveCard(null)}
           >
@@ -190,14 +184,12 @@ const About = () => {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-gray-800/50 rounded-lg p-4 font-mono text-xs">
-                  <div className="text-gray-500 mb-2">// Load Balance</div>
-                  <div className="space-y-1">
-                    <div className="flex gap-2">
-                      <span className="text-purple-400">function</span>
-                      <span className="text-blue-400">route</span>
-                    </div>
-                    <div className="text-gray-400 ml-2">distribute()</div>
+                  <div className="text-gray-500 mb-2"> Load Balance</div>
+                  <div className="flex gap-2">
+                    <span className="text-purple-400">function</span>
+                    <span className="text-blue-400">route</span>
                   </div>
+                  <div className="text-gray-400 ml-2">distribute()</div>
                 </div>
                 <div className="space-y-2">
                   <div className="bg-blue-600 text-white px-3 py-2 rounded text-xs font-semibold text-center">
@@ -235,7 +227,8 @@ const About = () => {
         </div>
       </div>
     </div>
+    </div>
   );
-};
+}
 
 export default About;

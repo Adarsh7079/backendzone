@@ -31,9 +31,7 @@ import Link from "next/link";
 export function Profile() {
   const [language, setLanguage] = useState<"EN" | "DE">("EN");
   const { theme, setTheme, resolvedTheme } = useTheme(); // use resolvedTheme for accuracy
-  const toggleTheme = (e: React.MouseEvent) => {
-    // Prevent the menu from closing immediately if you want to see the change
-    e.stopPropagation();
+  const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
   return (
