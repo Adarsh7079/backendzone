@@ -22,8 +22,8 @@ import { AvatarProfile } from "./avatar-profile";
 import { useAuth } from "@/context/authContext";
 
 export function NavProfile() {
- const router = useRouter();
-  const { refetch } = useAuth(); // Add this!
+  const router = useRouter();
+  const { data: userData, refetch } = useAuth();
 
   const handleLogout = async () => {
     try {
@@ -59,10 +59,10 @@ export function NavProfile() {
           <AvatarProfile />
           <div className="flex flex-col">
             <span className="text-sm font-medium leading-none">
-              Adarsh Paritosh
+              {userData?.name || "User"}
             </span>
             <span className="text-[11px] text-muted-foreground mt-1">
-              adarshk8271@gmail.com
+              {userData?.email || "No email"}
             </span>
           </div>
         </div>

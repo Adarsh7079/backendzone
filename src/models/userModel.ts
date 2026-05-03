@@ -19,6 +19,13 @@ export interface Project {
     url: string;
     description: string[]; // Array of strings for bullet points
 }
+
+export interface Skill {
+    name: string;
+    icon?: string;
+    color?: string;
+}
+
 export interface User{
     email: string;
     name: string;
@@ -29,6 +36,7 @@ export interface User{
     work: WorkExperience[];
     codingProfiles: CodingProfile[];
     projects: Project[];
+    skills?: Skill[];
     solvedProblemIds: mongoose.Types.ObjectId[];
     forgotPasswordToken?: string;
     forgotPasswordExpiry?: Date;
@@ -78,6 +86,11 @@ const userSchema=new Schema <User>({
         title: String,
         url: String,
         description: [String]
+    }],
+    skills: [{
+        name: String,
+        icon: String,
+        color: String
     }],
     solvedProblemIds: {
         type: [{

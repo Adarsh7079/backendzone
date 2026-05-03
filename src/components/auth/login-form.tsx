@@ -1,7 +1,10 @@
-"use client"
+"use client";
 
+import { useState } from "react";
+import Link from "next/link";
 import * as z from "zod";
 import { useForm } from "react-hook-form";
+import { Eye, EyeOff } from "lucide-react";
 import { LoginSchema } from "@/lib/validations/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -18,18 +21,17 @@ import { FormError } from "./form-error";
 import { FormSucess } from "./form-sucess";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
-// IMPORT the hook you are trying to use
-import { useRoleRedirect } from "@/hooks/useRoleRedirect"; 
+import { useRoleRedirect } from "@/hooks/useRoleRedirect";
 
 const LoginForm = () => {
+  const [showPassword, setShowPassword] = useState(false);
   const searchParams = useSearchParams();
   const router = useRouter();
-  const roleRedirect = useRoleRedirect(); // Ensure this hook is correctly exported from your hooks folder
+  const roleRedirect = useRoleRedirect();
 
   const emailParam = searchParams.get("email") || "";
   const passwordParam = searchParams.get("password") || "";
 
-  // Destructure isPending (or isLoading) from your auth hook to prevent double submissions
   const { error, success, login, isPending } = useAuth();
 
   const form = useForm<z.infer<typeof LoginSchema>>({
@@ -48,8 +50,6 @@ const LoginForm = () => {
   const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
     try {
       await login(values);
-      // If your useAuth doesn't automatically redirect, 
-      // you would call roleRedirect() here if success is confirmed.
     } catch (err) {
       console.error("Login submission error", err);
     }
@@ -67,7 +67,7 @@ const LoginForm = () => {
                 <FormLabel>Email</FormLabel>
                 <FormControl>
                   <Input
-                    disabled={isPending} // Disable during loading
+                    disabled={isPending}
                     type="email"
                     placeholder="adarsh@example.com"
                     {...field}
@@ -77,20 +77,47 @@ const LoginForm = () => {
               </FormItem>
             )}
           />
+          
           <FormField
             control={form.control}
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <div className="flex items-center justify-between">
+                  <FormLabel>Password</FormLabel>
+                </div>
                 <FormControl>
-                  <Input
-                    disabled={isPending} // Disable during loading
-                    type="password"
-                    placeholder="******"
-                    {...field}
-                  />
+                  <div className="relative">
+                    <Input
+                      disabled={isPending}
+                      type={showPassword ? "text" : "password"}
+                      placeholder="******"
+                      {...field}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                      onClick={() => setShowPassword(!showPassword)}
+                      disabled={isPending}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </Button>
+                  </div>
                 </FormControl>
+                 <div className="flex justify-end">
+                   <Link 
+                    href="/auth/reset" 
+                    className="text-sm text-primary hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                 </div>
                 <FormMessage />
               </FormItem>
             )}
@@ -101,8 +128,15 @@ const LoginForm = () => {
         <FormSucess message={success} />
 
         <Button disabled={isPending} type="submit" className="w-full">
-  {isPending ? "Processing..." : "Login"}
-</Button>
+          {isPending ? "Processing..." : "Login"}
+        </Button>
+
+        <div className="text-center text-sm text-muted-foreground">
+          Don&apos;t have an account?{" "}
+          <Link href="/register" className="text-primary hover:underline font-medium">
+            Sign up
+          </Link>
+        </div>
       </form>
     </Form>
   );

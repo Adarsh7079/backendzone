@@ -16,7 +16,7 @@ import { Suspense } from "react";
 
 const UserProfile = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const { data, loading } = useUserProfile();
+  const { data, loading, error } = useUserProfile();
 
   if (loading) {
     return (
@@ -26,16 +26,21 @@ const UserProfile = () => {
       </div>
     );
   }
-  if (!data || !data.data) {
+  
+  if (error || !data) {
     return (
-      <div className="p-10 text-center">No user data found. Please login.</div>
+      <div className="p-10 text-center">
+        <p className="text-red-500">Error loading profile</p>
+        <p className="text-gray-600 text-sm mt-2">{error || "No user data found"}</p>
+      </div>
     );
   }
-  const userData=data.data;
+  
+  const userData = data;
   const USER_DATA = {
-    name: userData.name ,
-    username: userData.email,
-    role: userData.profession,
+    name: userData.name || "User",
+    username: userData.email || "No email",
+    role: userData.role || "user",
     education: "Punjab Technical University",
     about:
       "Passionate Fullstack Engineer with a focus on building high-performance web applications. I love turning complex problems into simple, beautiful, and intuitive designs. Currently specializing in the MERN stack and Next.js, I strive to create seamless user experiences that bridge the gap between functionality and aesthetics. Beyond coding, I enjoy exploring system architecture and contributing to open-source projects.",

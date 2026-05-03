@@ -27,13 +27,42 @@ import { AvatarProfile } from "./avatar-profile";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import { useUserProfile } from "@/hooks/get-profile";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { useAuth } from "@/context/authContext";
 
 export function Profile() {
   const [language, setLanguage] = useState<"EN" | "DE">("EN");
-  const { theme, setTheme, resolvedTheme } = useTheme(); // use resolvedTheme for accuracy
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { data: userData, loading, error } = useUserProfile();
+  const router = useRouter();
+  const { refetch } = useAuth();
+
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
+
+  const handleLogout = async () => {
+    try {
+      const response = await fetch("/api/users/logout", { method: "POST" });
+      
+      if (response.ok) {
+        toast.success("Logged out successfully");
+
+        // Clear the global auth state by refetching
+        await refetch(); 
+
+        router.push("/login");
+        router.refresh(); 
+      }
+    } catch (error) {
+      toast.error("Something went wrong");
+    }
+  };
+
+  const userName = userData?.name || "User";
+  const userEmail = userData?.email || "No email";
   return (
     <div className="relative z-[200]">
       <ProfileMenu>
@@ -57,10 +86,10 @@ export function Profile() {
             <AvatarProfile />
             <div className="flex flex-col">
               <span className="text-sm font-medium text-white leading-none">
-                Adarsh Paritosh
+                {loading ? "Loading..." : userName}
               </span>
               <span className="text-[11px] text-zinc-500 mt-1">
-                adarshk8271@gmail.com
+                {loading ? "..." : userEmail}
               </span>
             </div>
           </div>
@@ -108,7 +137,10 @@ export function Profile() {
 
             {/* Logout Section */}
             <div className="mt-2 border-t border-white/10 pt-1">
-              <ProfileMenuItem className="text-red-400 hover:bg-red-500/10 hover:text-red-400">
+              <ProfileMenuItem 
+                className="text-red-400 hover:bg-red-500/10 hover:text-red-400 cursor-pointer"
+                onClick={handleLogout}
+              >
                 <LogOut className="w-4 h-4" />
                 <span>Logout</span>
               </ProfileMenuItem>

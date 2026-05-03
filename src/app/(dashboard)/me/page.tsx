@@ -120,8 +120,10 @@ const MONTHLY_STATS = [
 // ];
 
 const User = () => {
-  const { data, loading } = useUserProfile();         
- if (loading) {
+  const { data, loading, error } = useUserProfile();    
+  console.log({"User Profile Data": data, loading, error});     
+  
+  if (loading) {
     return (
       <div className="h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-orange-500"></div>
@@ -129,21 +131,25 @@ const User = () => {
     );
   }
 
- 
-  if (!data || !data.data) {
-    return <div className="p-10 text-center">No Profile Data Found.</div>;
+  if (error || !data) {
+    return (
+      <div className="p-10 text-center">
+        <p className="text-red-500 mb-2">Error loading profile</p>
+        <p className="text-gray-600">{error || "No profile data found"}</p>
+        <p className="text-sm text-gray-500 mt-4">Please try refreshing the page or logging in again.</p>
+      </div>
+    );
   }
 
   // This is the real user object from MongoDB
-  const userData = data.data;
+  const userData = data;
   const PROJECTS = userData.projects || [];
   const CODING_PROFILES = userData.codingProfiles || [];
-  const SKILLS= userData.skills || [];
+  const SKILLS = userData.skills || [];
   return (
-    /* h-screen: sets height to exactly 100vh */
-    /* overflow-hidden: prevents internal content from causing a scrollbar */
-    <div className="mt-4 h-[calc(100vh-2rem)] overflow-hidden p-2">
-      <div className="grid grid-cols-4 h-full gap-8">
+    /* Allow scrolling to see all content */
+    <div className="mt-4 min-h-screen overflow-y-auto p-2">
+      <div className="grid grid-cols-4 gap-8">
         <div className="col-span-3  ml-2">
           {/* Heading */}
           <Card className=" col-span-3  px-5 rounded-[32px]  ">
@@ -220,12 +226,12 @@ const User = () => {
                   <p className="text-sm font-semibold  text-zinc-500  uppercase tracking-widest">
                     Coding Profiles
                   </p>
-                  <div className="flex gap-1">
+                  {/* <div className="flex gap-1">
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-[9px] font-bold text-zinc-400">
                       SYNCED
                     </span>
-                  </div>
+                  </div> */}
                 </div>
                 {/* Profile Links */}
                 <div className="space-y-1">
@@ -316,7 +322,7 @@ const User = () => {
           </Card>
         </div>
 
-        <div className=" grid-cols-1  ">
+        <div className="col-span-1">
           {/* Sidebar Area */}
           <UserProfile />
         </div>

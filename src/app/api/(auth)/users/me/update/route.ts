@@ -15,7 +15,7 @@ export async function PUT(request: NextRequest) {
         const userId = decoded?.id as string | undefined;
         if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         
-        const { work, codingProfiles, projects, name, phone, solvedProblemIds } = await request.json();
+        const { work, codingProfiles, projects, skills, name, phone, solvedProblemIds } = await request.json();
 
         const $set: Record<string, unknown> = {};
         if (typeof name !== "undefined") $set.name = name;
@@ -23,6 +23,7 @@ export async function PUT(request: NextRequest) {
         if (typeof work !== "undefined") $set.work = work;
         if (typeof codingProfiles !== "undefined") $set.codingProfiles = codingProfiles;
         if (typeof projects !== "undefined") $set.projects = projects;
+        if (typeof skills !== "undefined") $set.skills = skills;
         if (typeof solvedProblemIds !== "undefined") $set.solvedProblemIds = solvedProblemIds;
 
         const updatedUser = await User.findByIdAndUpdate(

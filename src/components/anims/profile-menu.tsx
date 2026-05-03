@@ -112,28 +112,35 @@ export function ProfileMenuHeaderContent({
 /* ───────────────── profile-menu.tsx ───────────────── */
 
 export function ProfileMenuContent({ children, className }: React.PropsWithChildren<{ className?: string }>) {
-  const { open } = useProfileMenu();
+  const { open, toggle } = useProfileMenu();
 
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
-          variants={menuVariants}
-          initial="closed"
-          animate="open"
-          exit="closed"
-          className={cn(
-            "absolute left-full bottom-0 ml-4 mb-2 z-[999] w-max min-w-[280px]",
-            // CHANGE THIS LINE: 
-            // Use 'bg-popover' (if using shadcn variables) 
-            // OR 'bg-white/90 dark:bg-[#121212]/95'
-            "rounded-xl border-2 border-border bg-white/90 dark:bg-[#121212]/95 backdrop-blur-2xl shadow-2xl",
-            "text-popover-foreground overflow-hidden origin-bottom-left",
-            className
-          )}
-        >
-          {children}
-        </motion.div>
+        <>
+          {/* Overlay to close menu on click outside */}
+          <div 
+            className="fixed inset-0 z-[998]" 
+            onClick={toggle}
+          />
+          <motion.div
+            variants={menuVariants}
+            initial="closed"
+            animate="open"
+            exit="closed"
+            className={cn(
+              "absolute left-full bottom-0 ml-4 mb-2 z-[999] w-max min-w-[280px]",
+              // CHANGE THIS LINE: 
+              // Use 'bg-popover' (if using shadcn variables) 
+              // OR 'bg-white/90 dark:bg-[#121212]/95'
+              "rounded-xl border-2 border-border bg-white/90 dark:bg-[#121212]/95 backdrop-blur-2xl shadow-2xl",
+              "text-popover-foreground overflow-hidden origin-bottom-left",
+              className
+            )}
+          >
+            {children}
+          </motion.div>
+        </>
       )}
     </AnimatePresence>
   );

@@ -55,8 +55,8 @@ export const Navbar01 = React.forwardRef<HTMLElement, any>(
     const router = useRouter()
 
     // Get Auth state from Context instead of local state
-    const { data, loading } = useAuth()
-    const isLoggedIn = data?.authenticated || false
+    const { data: userData, loading } = useAuth()
+    const isLoggedIn = !!userData && userData !== null
 
     // Handle Responsive view
     useEffect(() => {

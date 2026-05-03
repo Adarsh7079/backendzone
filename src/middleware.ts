@@ -8,7 +8,7 @@ export async function middleware(request: NextRequest) {
 
   // 1. If no token and trying to access protected routes
   if (!token && (pathname.startsWith('/dashboard') || pathname.startsWith('/admin') 
-    || pathname.startsWith('/me') ||pathname.startsWith('/verifyemail'))) {
+    || pathname.startsWith('/me') || pathname.startsWith('/edituser') || pathname.startsWith('/verifyemail') || pathname.startsWith('/about'))) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
@@ -45,6 +45,8 @@ export const config = {
     '/admin/:path*', 
     '/login',
     '/me',
+    '/edituser',
+    '/about/:path*',
     '/verifyemail'
   ],
 }

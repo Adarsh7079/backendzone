@@ -33,7 +33,7 @@ const RegisterForm = () => {
         onChange={handleChange}
         required
       />
-      <button type="submit">Register</button>
+      <button type="submit">x</button>
       {error && <div style={{ color: "red" }}>{error}</div>}
       {success && <div style={{ color: "green" }}>{success}</div>}
     </form>
